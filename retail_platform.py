@@ -47,60 +47,66 @@ st.markdown("""
         line-height: 1.6 !important;
     }
     
-    /* Modern Card Design */
+    /* Modern Card Design - adapts to Light & Dark Mode */
     .modern-card {
-        background: white;
+        background: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
+        color: var(--text-color, inherit);
         padding: 1.5rem;
         border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-        border: 1px solid rgba(229, 231, 235, 0.5);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        border: 1px solid rgba(148, 163, 184, 0.28);
         transition: all 0.3s ease;
         margin-bottom: 1rem;
     }
     .modern-card:hover {
-        box-shadow: 0 8px 40px rgba(0,0,0,0.1);
-        border-color: #dbeafe;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+        border-color: rgba(59, 130, 246, 0.5);
     }
     
-    /* Professional Header */
+    /* Professional Header (dark banner with forced high-contrast light text) */
     .platform-header {
         background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
         padding: 1.2rem 2rem;
         border-radius: 16px;
         margin-bottom: 1.5rem;
-        color: white;
+        color: #ffffff !important;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
     }
-    .platform-header h1 {
+    .stApp [data-testid="stMarkdownContainer"] .platform-header h1,
+    .stApp [data-testid="stMarkdownContainer"] .platform-header h1 span,
+    .platform-header h1,
+    .platform-header h1 span {
         font-size: 1.6rem;
         font-weight: 700;
         margin: 0;
-        color: white;
+        color: #ffffff !important;
     }
+    .stApp [data-testid="stMarkdownContainer"] .platform-header .subtitle,
     .platform-header .subtitle {
         font-size: 0.85rem;
-        color: #94a3b8;
+        color: #cbd5e1 !important;
         margin: 0.2rem 0 0 0;
     }
+    .stApp [data-testid="stMarkdownContainer"] .platform-header .badge,
     .platform-header .badge {
-        background: rgba(255,255,255,0.1);
+        background: rgba(255,255,255,0.14);
         padding: 0.2rem 0.8rem;
         border-radius: 20px;
         font-size: 0.7rem;
-        color: #94a3b8;
-        border: 1px solid rgba(255,255,255,0.1);
+        color: #f1f5f9 !important;
+        border: 1px solid rgba(255,255,255,0.25);
     }
     
-    /* Section Headers */
+    /* Section Headers - adapts cleanly to both light and dark Streamlit themes */
     .section-header {
         font-size: 1rem;
         font-weight: 600;
-        color: #0f172a;
+        color: var(--text-color, inherit) !important;
         padding: 0.4rem 0;
-        border-bottom: 2px solid #f1f5f9;
+        border-bottom: 2px solid rgba(148, 163, 184, 0.35);
         margin-bottom: 0.8rem;
         display: flex;
         align-items: center;
@@ -111,21 +117,23 @@ st.markdown("""
     }
     
     .executive-summary {
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        background: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
+        color: var(--text-color, inherit);
         padding: 1.2rem 1.5rem;
         border-radius: 16px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.28);
         margin: 0.5rem 0 1.5rem 0;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
     
-    /* Improved KPI Cards */
+    /* Improved KPI Cards - adapts to Light & Dark Mode */
     .kpi-card {
-        background: white;
+        background: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
+        color: var(--text-color, inherit);
         padding: 0.8rem 0.5rem;
         border-radius: 10px;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-        border: 1px solid #f0f0f0;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        border: 1px solid rgba(148, 163, 184, 0.25);
         transition: all 0.3s ease;
         text-align: center;
         position: relative;
@@ -134,8 +142,8 @@ st.markdown("""
     }
     .kpi-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        border-color: #dbeafe;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        border-color: rgba(59, 130, 246, 0.5);
     }
     .kpi-card .kpi-icon { 
         font-size: 1.4rem; 
@@ -144,13 +152,14 @@ st.markdown("""
     .kpi-card .kpi-value {
         font-size: 1.4rem;
         font-weight: 700;
-        color: #111827;
+        color: var(--text-color, inherit);
         line-height: 1.2;
     }
     .kpi-card .kpi-label {
         font-size: 0.6rem;
-        color: #6b7280;
-        font-weight: 500;
+        color: var(--text-color, inherit);
+        opacity: 0.75;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         margin-top: 0.1rem;
@@ -162,10 +171,11 @@ st.markdown("""
         padding: 0.1rem 0.5rem;
         border-radius: 12px;
         display: inline-block;
+        color: var(--text-color, inherit);
     }
-    .kpi-change.positive { color: #059669; background: #d1fae5; }
-    .kpi-change.negative { color: #dc2626; background: #fee2e2; }
-    .kpi-change.neutral { color: #6b7280; background: #f3f4f6; }
+    .kpi-change.positive { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.5); }
+    .kpi-change.negative { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.5); }
+    .kpi-change.neutral { background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(148, 163, 184, 0.45); }
     
     .kpi-card.accent-blue { border-top: 3px solid #3b82f6; }
     .kpi-card.accent-green { border-top: 3px solid #10b981; }
@@ -175,29 +185,32 @@ st.markdown("""
     .kpi-card.accent-red { border-top: 3px solid #ef4444; }
     .kpi-card.accent-indigo { border-top: 3px solid #6366f1; }
     
-    /* Filter Styles */
+    /* Filter Styles - adapts to Light & Dark Mode */
     .filter-badge {
-        background-color: #e5e7eb;
+        background-color: rgba(148, 163, 184, 0.18);
+        color: var(--text-color, inherit);
         padding: 0.3rem 0.8rem;
         border-radius: 20px;
         display: inline-block;
         margin: 0.2rem;
         font-size: 0.85rem;
-        border: 1px solid #d1d5db;
+        border: 1px solid rgba(148, 163, 184, 0.35);
     }
-    .filter-badge .field { font-weight: 600; color: #1f2937; }
-    .filter-badge .operator { color: #6b7280; margin: 0 0.2rem; }
+    .filter-badge .field { font-weight: 600; color: var(--text-color, inherit); }
+    .filter-badge .operator { color: var(--text-color, inherit); opacity: 0.75; margin: 0 0.2rem; }
     .filter-badge .value {
-        background-color: #dbeafe;
+        background-color: rgba(59, 130, 246, 0.2);
+        border: 1px solid rgba(59, 130, 246, 0.45);
         padding: 0.1rem 0.5rem;
         border-radius: 12px;
-        color: #1e40af;
+        color: var(--text-color, inherit);
     }
     .filter-container {
-        background-color: #f9fafb;
+        background-color: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
+        color: var(--text-color, inherit);
         padding: 0.8rem 1rem;
         border-radius: 8px;
-        border: 1px solid #e5e7eb;
+        border: 1px solid rgba(148, 163, 184, 0.28);
         margin: 0.5rem 0;
     }
     
@@ -211,16 +224,16 @@ st.markdown("""
     }
     
     .filter-summary {
-        background: #f9fafb;
+        background: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
         padding: 0.4rem 0.8rem;
         border-radius: 8px;
-        border: 1px solid #e5e7eb;
+        border: 1px solid rgba(148, 163, 184, 0.28);
         font-size: 0.8rem;
-        color: #6b7280;
+        color: var(--text-color, inherit);
         margin-bottom: 0.5rem;
     }
     .filter-summary strong {
-        color: #1f2937;
+        color: var(--text-color, inherit);
     }
     
     .breadcrumb-container {
@@ -229,13 +242,14 @@ st.markdown("""
         gap: 0.5rem;
         padding: 0.5rem 1rem;
         margin-bottom: 1rem;
-        background: #f9fafb;
+        background: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
+        color: var(--text-color, inherit);
         border-radius: 6px;
-        border: 1px solid #e5e7eb;
+        border: 1px solid rgba(148, 163, 184, 0.28);
         flex-wrap: wrap;
     }
-    .breadcrumb-separator { color: #9ca3af; }
-    .breadcrumb-current { color: #1f2937; font-weight: 600; }
+    .breadcrumb-separator { color: var(--text-color, inherit); opacity: 0.65; }
+    .breadcrumb-current { color: var(--text-color, inherit); font-weight: 600; }
     
     /* Data Quality Page Styles */
     .quality-score {
@@ -244,56 +258,61 @@ st.markdown("""
         text-align: center;
         padding: 1rem;
     }
-    .quality-excellent { color: #059669; }
+    .quality-excellent { color: #10b981; }
     .quality-good { color: #3b82f6; }
     .quality-fair { color: #f59e0b; }
-    .quality-poor { color: #dc2626; }
+    .quality-poor { color: #ef4444; }
     
-    /* Footer */
+    /* Footer - adapts cleanly to both light and dark Streamlit themes */
     .footer {
         text-align: center;
-        color: #6b7280;
+        color: var(--text-color, inherit) !important;
+        opacity: 0.78;
         font-size: 0.8rem;
         padding: 2rem 0 1rem 0;
-        border-top: 1px solid #f0f0f0;
+        border-top: 1px solid rgba(148, 163, 184, 0.3);
         margin-top: 2rem;
     }
     
-    /* Modern Sidebar */
+    /* Modern Sidebar (dark header with forced high-contrast light text) */
     .sidebar-header {
         background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        color: #ffffff !important;
         padding: 1rem 0.5rem;
         border-radius: 12px;
         margin-bottom: 0.8rem;
         text-align: center;
     }
     .sidebar-header .icon { font-size: 1.8rem; }
-    .sidebar-header .title { color: white; font-weight: 700; font-size: 1.1rem; margin-top: 0.2rem; }
-    .sidebar-header .subtitle { color: #94a3b8; font-size: 0.65rem; }
+    .stApp [data-testid="stSidebar"] .sidebar-header .title,
+    .sidebar-header .title { color: #ffffff !important; font-weight: 700; font-size: 1.1rem; margin-top: 0.2rem; }
+    .stApp [data-testid="stSidebar"] .sidebar-header .subtitle,
+    .sidebar-header .subtitle { color: #cbd5e1 !important; font-size: 0.65rem; }
     
-    /* About Page Styles */
+    /* About Page Styles - adapts to Light & Dark Mode */
     .about-section {
-        background: white;
+        background: var(--secondary-background-color, rgba(148, 163, 184, 0.12));
+        color: var(--text-color, inherit);
         padding: 1.5rem;
         border-radius: 12px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.28);
         margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
     .about-section h4 {
-        color: #0f172a;
+        color: var(--text-color, inherit);
         font-weight: 600;
         margin-bottom: 0.5rem;
     }
     .tech-badge {
         display: inline-block;
-        background: #f1f5f9;
+        background: rgba(148, 163, 184, 0.18);
         padding: 0.2rem 0.8rem;
         border-radius: 20px;
         font-size: 0.75rem;
-        color: #475569;
+        color: var(--text-color, inherit);
         margin: 0.2rem;
-        border: 1px solid #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.35);
     }
 </style>
 """, unsafe_allow_html=True)
@@ -480,12 +499,12 @@ def display_filter_chips(filter_conditions):
     }
     
     color_map = {
-        'category': ('#eff6ff', '#3b82f6', '#dbeafe', '#1e40af'),
-        'customer_city': ('#ecfdf5', '#10b981', '#d1fae5', '#065f46'),
-        'payment_method': ('#fffbeb', '#f59e0b', '#fef3c7', '#92400e'),
-        'revenue': ('#f5f3ff', '#8b5cf6', '#ede9fe', '#5b21b6'),
-        'quantity_sold': ('#eef2ff', '#6366f1', '#e0e7ff', '#3730a3'),
-        'product_name': ('#fdf2f8', '#ec4899', '#fce7f3', '#9d174d')
+        'category': ('rgba(59, 130, 246, 0.14)', 'rgba(59, 130, 246, 0.5)', 'rgba(59, 130, 246, 0.22)'),
+        'customer_city': ('rgba(16, 185, 129, 0.14)', 'rgba(16, 185, 129, 0.5)', 'rgba(16, 185, 129, 0.22)'),
+        'payment_method': ('rgba(245, 158, 11, 0.14)', 'rgba(245, 158, 11, 0.5)', 'rgba(245, 158, 11, 0.22)'),
+        'revenue': ('rgba(139, 92, 246, 0.14)', 'rgba(139, 92, 246, 0.5)', 'rgba(139, 92, 246, 0.22)'),
+        'quantity_sold': ('rgba(99, 102, 241, 0.14)', 'rgba(99, 102, 241, 0.5)', 'rgba(99, 102, 241, 0.22)'),
+        'product_name': ('rgba(236, 72, 153, 0.14)', 'rgba(236, 72, 153, 0.5)', 'rgba(236, 72, 153, 0.22)')
     }
     
     st.markdown('<div class="filter-chips-container">', unsafe_allow_html=True)
@@ -498,7 +517,7 @@ def display_filter_chips(filter_conditions):
         op = operator_map.get(condition.get('operator', 'equals'), '=')
         value = condition.get('value', '')
         
-        bg, border, value_bg, value_color = color_map.get(field, ('#f3f4f6', '#d1d5db', '#e5e7eb', '#1f2937'))
+        bg, border, value_bg = color_map.get(field, ('rgba(148, 163, 184, 0.16)', 'rgba(148, 163, 184, 0.45)', 'rgba(148, 163, 184, 0.24)'))
         display_value = value.title()
         
         st.markdown(f'''
@@ -509,14 +528,14 @@ def display_filter_chips(filter_conditions):
             border-radius:20px;
             font-size:0.75rem;
             border:1px solid {border};
-            color:#1f2937;
+            color:var(--text-color, inherit);
         ">
-            <span style="font-weight:500;">{field.replace('_', ' ').title()}</span>
+            <span style="font-weight:500;color:var(--text-color, inherit);">{field.replace('_', ' ').title()}</span>
             <span style="
                 background:{value_bg};
                 padding:0.1rem 0.4rem;
                 border-radius:12px;
-                color:{value_color};
+                color:var(--text-color, inherit);
             ">{op} {display_value}</span>
         </span>
         ''', unsafe_allow_html=True)
@@ -938,13 +957,7 @@ def display_data_quality(quality):
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
-        st.markdown(f"""
-        <div style="text-align:center;padding:1rem;background:#f8fafc;border-radius:12px;">
-            <div style="font-size:0.8rem;color:#6b7280;">Quality Score</div>
-            <div class="quality-score {score_class}">{score}</div>
-            <div style="font-size:0.8rem;color:#6b7280;">{score_label}</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.metric("🛡️ Quality Score", f"{score}/100", score_label)
     
     with col2:
         st.metric("📊 Total Records", f"{quality['total_records']:,}")
@@ -1181,26 +1194,7 @@ def display_executive_summary(summary):
     
     st.markdown("### 📋 Executive Business Summary")
     
-    overview_html = f'''
-    <div style="
-        font-style: normal !important;
-        font-family: inherit !important;
-        white-space: normal !important;
-        word-spacing: normal !important;
-        letter-spacing: normal !important;
-        background: #dbeafe;
-        padding: 1rem 1.5rem;
-        border-radius: 10px;
-        border-left: 4px solid #3b82f6;
-        margin-bottom: 1rem;
-        font-size: 0.95rem;
-        color: #1e293b;
-        line-height: 1.8;
-    ">
-        {summary['overview']}
-    </div>
-    '''
-    st.markdown(overview_html, unsafe_allow_html=True)
+    st.info(summary['overview'])
     
     col1, col2, col3 = st.columns(3)
     
@@ -1377,7 +1371,10 @@ def show_breadcrumb():
     with col3:
         icon_map = {DETAIL_CATEGORY: "📁", DETAIL_PRODUCT: "📦", DETAIL_CITY: "📍"}
         icon = icon_map.get(st.session_state.detail_type, "")
-        st.markdown(f'<span class="breadcrumb-current">{icon} {st.session_state.detail_value}</span>', unsafe_allow_html=True)
+        crumb_label = st.session_state.detail_value
+        if st.session_state.detail_type == DETAIL_PRODUCT:
+            crumb_label = product_name_map.get(crumb_label, f"Product {crumb_label}")
+        st.markdown(f'<span class="breadcrumb-current">{icon} {crumb_label}</span>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
 # ============================================
@@ -1634,7 +1631,7 @@ if current_page == PAGE_DASHBOARD:
                     full_name = product_name_map.get(product_id, 'Unnamed Product')
                     display_name = full_name[:12] + '...' if len(full_name) > 15 else full_name
                     if st.button(f"📦 {display_name}", key=f"drill_product_{product_id}"):
-                        navigate_to_detail(DETAIL_PRODUCT, full_name)
+                        navigate_to_detail(DETAIL_PRODUCT, product_id)
     
     with col2:
         st.subheader("📁 Revenue by Category")
@@ -1804,35 +1801,25 @@ if current_page == PAGE_DASHBOARD:
                         
                         if forecast_change > 10:
                             trend_text = f"📈 **Strong Growth Expected** ({forecast_change:+.1f}%)"
-                            trend_color = "#059669"
+                            trend_box = st.success
                         elif forecast_change > 5:
                             trend_text = f"📈 **Moderate Growth Expected** ({forecast_change:+.1f}%)"
-                            trend_color = "#3b82f6"
+                            trend_box = st.info
                         elif forecast_change > -5:
                             trend_text = f"📊 **Stable Sales Expected** ({forecast_change:+.1f}%)"
-                            trend_color = "#6b7280"
+                            trend_box = st.info
                         elif forecast_change > -10:
                             trend_text = f"📉 **Moderate Decline Expected** ({forecast_change:+.1f}%)"
-                            trend_color = "#f59e0b"
+                            trend_box = st.warning
                         else:
                             trend_text = f"📉 **Significant Decline Expected** ({forecast_change:+.1f}%)"
-                            trend_color = "#dc2626"
+                            trend_box = st.error
                         
-                        st.markdown(f"""
-                        <div style="
-                            background: #f8fafc;
-                            padding: 0.75rem 1rem;
-                            border-radius: 8px;
-                            border-left: 4px solid {trend_color};
-                            font-size: 0.9rem;
-                        ">
-                            <div><strong>Trend:</strong> {trend_text}</div>
-                            <div style="margin-top:0.3rem;color:#475569;">
-                                📅 Peak: <strong>{best_date}</strong> ({best_qty:.0f} units) · 
-                                📅 Low: <strong>{worst_date}</strong> ({worst_qty:.0f} units)
-                            </div>
-                        </div>
-                        """, unsafe_allow_html=True)
+                        trend_box(
+                            f"**Trend:** {trend_text}\n\n"
+                            f"📅 Peak: **{best_date}** ({best_qty:.0f} units) · "
+                            f"📅 Low: **{worst_date}** ({worst_qty:.0f} units)"
+                        )
             
             with col2:
                 fig = go.Figure()
@@ -1946,11 +1933,7 @@ elif current_page == PAGE_EXPLORER:
     st.markdown('<div class="section-header"><span class="header-icon">📂</span> Data Explorer</div>', unsafe_allow_html=True)
     
     if search_term and search_term.strip():
-        st.markdown(f"""
-        <div style="background:#eff6ff;padding:0.5rem 1rem;border-radius:8px;border-left:4px solid #3b82f6;margin-bottom:1rem;font-size:0.9rem;">
-            🔍 Showing results for: <span style="font-weight:600;background:#fef3c7;padding:0.1rem 0.5rem;border-radius:4px;">{search_term}</span>
-        </div>
-        """, unsafe_allow_html=True)
+        st.info(f"🔍 Showing results for: **{search_term}**")
     
     filtered_explorer = explorer_df.copy()
     
@@ -2600,7 +2583,232 @@ elif current_page == PAGE_ABOUT:
     
     st.markdown("---")
     st.markdown("""
-    <div style="text-align:center;color:#94a3b8;font-size:0.8rem;">
+    <div style="text-align:center;color:var(--text-color, inherit) !important;opacity:0.78;font-size:0.8rem;">
         🚀 Retail Intelligence Platform · Built for Data-Driven Decision Making
     </div>
     """, unsafe_allow_html=True)
+
+# ============================================
+# DETAIL DRILLDOWN PAGES
+# ============================================
+
+elif current_page == DETAIL_PRODUCT:
+    show_breadcrumb()
+    product_id = st.session_state.detail_value
+    
+    if product_id is None or product_id not in products['product_id'].values:
+        st.warning("Product not found. Please return to the dashboard and select a product.")
+        if st.button("⬅️ Back to Dashboard", key="product_missing_back"):
+            go_to_dashboard()
+    else:
+        detail = get_product_detail(product_id, sales, products)
+        product = detail['product']
+        product_name = product.get('product_name', 'Unnamed Product')
+        
+        st.markdown(f'<div class="section-header"><span class="header-icon">📦</span> {product_name}</div>', unsafe_allow_html=True)
+        
+        info_parts = []
+        if pd.notna(product.get('category')):
+            info_parts.append(f"**Category:** {product['category']}")
+        if pd.notna(product.get('price')):
+            info_parts.append(f"**Price:** ${float(product['price']):,.2f}")
+        if pd.notna(product.get('rating')):
+            info_parts.append(f"**Rating:** {float(product['rating']):.1f} / 5")
+        if info_parts:
+            st.markdown(" · ".join(info_parts))
+        
+        st.markdown("---")
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.metric("💰 Total Revenue", f"${detail['total_revenue']:,.2f}")
+        with c2:
+            st.metric("📦 Total Orders", f"{detail['total_orders']:,}")
+        with c3:
+            st.metric("📊 Units Sold", f"{detail['total_units']:,}")
+        with c4:
+            st.metric("💵 Avg Order Value", f"${detail['avg_order']:,.2f}")
+        
+        st.markdown("---")
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.subheader("📍 Top Cities")
+            if not detail['city_performance'].empty:
+                fig = px.bar(
+                    x=detail['city_performance'].index,
+                    y=detail['city_performance'].values,
+                    labels={'x': 'City', 'y': 'Revenue ($)'},
+                    color=detail['city_performance'].values,
+                    color_continuous_scale='Blues'
+                )
+                fig.update_layout(height=320, margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(tickformat='$,.0f'))
+                st.plotly_chart(fig, use_container_width=True, key="detail_product_cities")
+            else:
+                st.info("No city sales data available for this product.")
+        
+        with col2:
+            st.subheader("💳 Payment Methods")
+            if not detail['payment_dist'].empty:
+                fig = px.pie(
+                    values=detail['payment_dist'].values,
+                    names=detail['payment_dist'].index,
+                    hole=0.35,
+                    color_discrete_sequence=px.colors.qualitative.Set2
+                )
+                fig.update_layout(height=320, margin=dict(l=0, r=0, t=0, b=0))
+                st.plotly_chart(fig, use_container_width=True, key="detail_product_payments")
+            else:
+                st.info("No payment data available for this product.")
+        
+        st.subheader("📈 Daily Revenue Trend")
+        if not detail['daily_trend'].empty:
+            fig = px.line(
+                detail['daily_trend'].sort_values('sale_date'),
+                x='sale_date',
+                y='revenue',
+                markers=True,
+                labels={'sale_date': 'Date', 'revenue': 'Revenue ($)'}
+            )
+            fig.update_layout(height=300, margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(tickformat='$,.0f'))
+            st.plotly_chart(fig, use_container_width=True, key="detail_product_trend")
+        else:
+            st.info("No daily trend data available for this product.")
+        
+        st.subheader("🧾 Recent Transactions")
+        if not detail['sales'].empty:
+            st.dataframe(detail['sales'].sort_values('sale_date', ascending=False), use_container_width=True, hide_index=True)
+
+elif current_page == DETAIL_CATEGORY:
+    show_breadcrumb()
+    category = st.session_state.detail_value
+    
+    if not category or category not in products['category'].values:
+        st.warning("Category not found. Please return to the dashboard and select a category.")
+        if st.button("⬅️ Back to Dashboard", key="category_missing_back"):
+            go_to_dashboard()
+    else:
+        detail = get_category_detail(category, sales, products)
+        st.markdown(f'<div class="section-header"><span class="header-icon">📁</span> Category: {category}</div>', unsafe_allow_html=True)
+        
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.metric("💰 Total Revenue", f"${detail['total_revenue']:,.2f}")
+        with c2:
+            st.metric("📦 Total Orders", f"{detail['total_orders']:,}")
+        with c3:
+            st.metric("📊 Units Sold", f"{detail['total_units']:,}")
+        with c4:
+            st.metric("💵 Avg Order Value", f"${detail['avg_order']:,.2f}")
+        
+        st.markdown("---")
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.subheader("🏆 Top Products")
+            if not detail['top_products'].empty:
+                labels = [n[:30] + '...' if len(str(n)) > 30 else str(n) for n in detail['top_products'].index]
+                fig = px.bar(
+                    x=detail['top_products'].values,
+                    y=labels,
+                    orientation='h',
+                    labels={'x': 'Revenue ($)', 'y': ''},
+                    color=detail['top_products'].values,
+                    color_continuous_scale='Blues'
+                )
+                fig.update_layout(height=340, showlegend=False, margin=dict(l=0, r=0, t=0, b=0), xaxis=dict(tickformat='$,.0f'))
+                st.plotly_chart(fig, use_container_width=True, key="detail_category_products")
+            else:
+                st.info("No product sales data available for this category.")
+        
+        with col2:
+            st.subheader("📍 Top Cities")
+            if not detail['city_performance'].empty:
+                fig = px.bar(
+                    x=detail['city_performance'].index,
+                    y=detail['city_performance'].values,
+                    labels={'x': 'City', 'y': 'Revenue ($)'},
+                    color=detail['city_performance'].values,
+                    color_continuous_scale='Greens'
+                )
+                fig.update_layout(height=340, margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(tickformat='$,.0f'))
+                st.plotly_chart(fig, use_container_width=True, key="detail_category_cities")
+            else:
+                st.info("No city sales data available for this category.")
+        
+        st.subheader("📦 Products in Category")
+        if not detail['products'].empty:
+            st.dataframe(detail['products'], use_container_width=True, hide_index=True)
+
+elif current_page == DETAIL_CITY:
+    show_breadcrumb()
+    city = st.session_state.detail_value
+    
+    if not city or city not in sales['customer_city'].values:
+        st.warning("City not found. Please return to the dashboard and select a city.")
+        if st.button("⬅️ Back to Dashboard", key="city_missing_back"):
+            go_to_dashboard()
+    else:
+        detail = get_city_detail(city, sales, products)
+        st.markdown(f'<div class="section-header"><span class="header-icon">📍</span> City: {city}</div>', unsafe_allow_html=True)
+        
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            st.metric("💰 Total Revenue", f"${detail['total_revenue']:,.2f}")
+        with c2:
+            st.metric("📦 Total Orders", f"{detail['total_orders']:,}")
+        with c3:
+            st.metric("📊 Units Sold", f"{detail['total_units']:,}")
+        with c4:
+            st.metric("💵 Avg Order Value", f"${detail['avg_order']:,.2f}")
+        
+        st.markdown("---")
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.subheader("🏆 Top Products")
+            if not detail['top_products'].empty:
+                labels = [n[:30] + '...' if len(str(n)) > 30 else str(n) for n in detail['top_products'].index]
+                fig = px.bar(
+                    x=detail['top_products'].values,
+                    y=labels,
+                    orientation='h',
+                    labels={'x': 'Revenue ($)', 'y': ''},
+                    color=detail['top_products'].values,
+                    color_continuous_scale='Blues'
+                )
+                fig.update_layout(height=340, showlegend=False, margin=dict(l=0, r=0, t=0, b=0), xaxis=dict(tickformat='$,.0f'))
+                st.plotly_chart(fig, use_container_width=True, key="detail_city_products")
+            else:
+                st.info("No product sales data available for this city.")
+        
+        with col2:
+            st.subheader("📁 Revenue by Category")
+            if not detail['category_performance'].empty:
+                fig = px.pie(
+                    values=detail['category_performance'].values,
+                    names=detail['category_performance'].index,
+                    hole=0.35,
+                    color_discrete_sequence=px.colors.qualitative.Set2
+                )
+                fig.update_layout(height=340, margin=dict(l=0, r=0, t=0, b=0))
+                st.plotly_chart(fig, use_container_width=True, key="detail_city_categories")
+            else:
+                st.info("No category sales data available for this city.")
+        
+        st.subheader("📈 Daily Revenue Trend")
+        if not detail['daily_trend'].empty:
+            fig = px.line(
+                detail['daily_trend'].sort_values('sale_date'),
+                x='sale_date',
+                y='revenue',
+                markers=True,
+                labels={'sale_date': 'Date', 'revenue': 'Revenue ($)'}
+            )
+            fig.update_layout(height=300, margin=dict(l=0, r=0, t=0, b=0), yaxis=dict(tickformat='$,.0f'))
+            st.plotly_chart(fig, use_container_width=True, key="detail_city_trend")
+        else:
+            st.info("No daily trend data available for this city.")
+        
+        st.subheader("🧾 Recent Transactions")
+        if not detail['sales'].empty:
+            st.dataframe(detail['sales'].sort_values('sale_date', ascending=False), use_container_width=True, hide_index=True)
